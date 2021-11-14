@@ -1,0 +1,102 @@
+# FAQ
+
+#### What YAML do I need to sync a file between two machines?
+
+In the YAML below, `.bashrc` will copy to `~/.bashrc` on both `machine1` and `machine2`.
+```yaml
+device machine1:
+device machine2:
+
+file my_bashrc:
+  path: ~/.bashrc
+```
+
+#### How do I use variables?
+
+In the YAML below, the directory `scripts` will sync to `/home/external_hdd/nextcloud/scripts/` on `machine1` and to `~/nextcloud/scripts/` on `machine2`.
+
+Additionally, all instances of `$NEXTCLOUD$` in files within the `scripts` folder will be converted to `/home/external_hdd/nextcloud` when restoring to `machine1` and to `~/nextcloud` when restoring to `machine2`. When backing up the files, those same paths will be converted to `$NEXTCLOUD$`.
+
+Variable names can be whatever you want, no special symbols required.
+
+```yaml
+device machine1:
+  vars:
+    $NEXTCLOUD$: /home/external_hdd/nextcloud
+device machine2:
+  vars:
+    $NEXTCLOUD$: ~/nextcloud
+
+file scripts:
+  path: $NEXTCLOUD$/scripts/
+  vars:
+  - $NEXTCLOUD$
+```
+
+#### How do I create a group of devices?
+
+The following YAML will replace all instances of `device_group_1` in the YAML with `device1 device2 device3`.
+
+```yaml
+default:
+  yaml_only:
+    device_group_1: device1 device2 device3
+
+device device1:
+
+device device2:
+
+device device3:
+
+file fileA:
+  include_devices: device_group_1
+```
+
+Note that this will NOT replace any contents of files, so `#{filetailor device_group_1}` will NOT work. (It won't recognize the group when backing up. When restoring, filetailor will change `device_group_1` to `device1 device2 device3`.)
+
+#### What are these `.ftbak` files?
+
+When filetailor overwrites a local file via `filetailor restore`, a copy of the file is saved as `<filename_with_extension>.ftbak` before it is overwritten. If you do not want these files created, run filetailor with `filetailor restore --no-bak` or add the following YAML:
+
+```yaml
+default:
+  no_bak: True
+```
+
+#### How do I change where `filetailor.ini` is saved?
+
+Before running `filetailor init`, edit `config.ini` in the source files. If you installed with pip, this will be at `<virtualenv_name>/lib/<python_ver>/site-packages/filetailor/filetailor/data/`. Specifically, uncomment and change the `override_filetailor_ini_path` to whatever location you like.
+
+#### Why are my tabs getting deleted?
+
+For both single-line and multi-line controls, tab characters will get converted to spaces. If this affects you, please create an issue.
+
+#### Why does sync/restore show no changes, but backing up does?
+
+If a device has two variables equal to the same string, the program uses the first one listed, which may be different than the raw variable in the synced file. See example below. If this affects you, please create an issue.
+
+```yaml
+device machine1:
+  file_only:
+    var1: value_A
+    var2: value_A
+```
+
+Synced file:
+```
+var2
+```
+
+Local file:
+```
+value_A
+```
+
+Tailored file when backing up (doesn't match synced file):
+```
+var1
+```
+
+#### How do I completely uninstall filetailor?
+
+First, backup any files or YAML you want to keep. To completely uninstall filetailor, run `filetailor uninstall` to remove folders and then `pip uninstall filetailor` to remove the program itself. Then, if you want, search your system for `.ftbak` files and delete them.
