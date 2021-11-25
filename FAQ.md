@@ -1,5 +1,11 @@
 # FAQ
 
+#### How is filetailor different than Dotbot?
+
+[Dotbot](https://github.com/anishathalye/dotbot) uses symbolic links to manage files whereas filetailor creates copies and allows diffs to be viewed before making changes. filetailor also allows for commenting and uncommenting files based on the machine it is being restored to.
+
+Dotbot has a plugin ecosystem and can be installed as a Git submodule whereas filetailor should be installed with PyPI.
+
 #### What YAML do I need to sync a file between two machines?
 
 In the YAML below, `.bashrc` will copy to `~/.bashrc` on both `machine1` and `machine2`.
