@@ -29,6 +29,18 @@ The chart below shows how `config.ini` and `filetailor.ini` are imported.
 ![file_imports](file_imports.png)
 
 ### Program Flow: Sync
+
 The chart below shows how the functions within `sync.py` interact between themselves and function in helper files.
 
 ![sync](sync.png)
+
+## Updating this Wiki Page
+
+Install `markdown-mermaid-to-images` with pip and convert the Markdown files in `docs/wiki`.
+```
+$ pip install markdown-mermaid-to-images
+$ mkdir markdown-images
+$ markdown_mermaid_to_images --folder filetailor/docs/wiki/ --output markdown-images/
+```
+
+Then, move the images to `filetailor.wiki` and rename them to the corresponding name. Last, delete the `markdown-images` directory.

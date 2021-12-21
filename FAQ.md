@@ -103,6 +103,8 @@ Tailored file when backing up (doesn't match synced file):
 var1
 ```
 
+Sync will always show the same results as restore.
+
 #### How do I completely uninstall filetailor?
 
 First, backup any files or YAML you want to keep. To completely uninstall filetailor, run `filetailor uninstall` to remove folders and then `pip uninstall filetailor` to remove the program itself. Then, if you want, search your system for `.ftbak` files and delete them.
