@@ -36,11 +36,11 @@ The chart below shows how the functions within `sync.py` interact between themse
 
 ## Updating this Wiki Page
 
-Install `markdown-mermaid-to-images` with pip and convert the Markdown files in `docs/wiki`.
+Install `markdown-mermaid-to-images` with pip and convert the Markdown files in `docs/wiki`. While in project root:
 ```
 $ pip install markdown-mermaid-to-images
 $ mkdir markdown-images
 $ markdown_mermaid_to_images --folder filetailor/docs/wiki/ --output markdown-images/
 ```
 
-Then, move the images to `filetailor.wiki` and rename them to the corresponding name. Last, delete the `markdown-images` directory.
+Then, move the images to `filetailor.wiki` and rename them to the corresponding name. Last, delete the `markdown-images` directory including the remaining Markdown files.
