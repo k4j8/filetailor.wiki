@@ -58,7 +58,7 @@ file fileA:
   include_devices: device_group_1
 ```
 
-Note that this will NOT replace any contents of files, so `#{filetailor device_group_1}` will NOT work. (It won't recognize the group when backing up. When restoring, filetailor will change `device_group_1` to `device1 device2 device3`.)
+Note that this will NOT replace any contents of files, so `#{filetailor device_group_1}` will NOT work while backing up. (However, when restoring, filetailor will change `device_group_1` to `device1 device2 device3` if you want to manually need update the files in the sync folder.)
 
 #### What are these `.ftbak` files?
 
@@ -71,7 +71,7 @@ default:
 
 #### How do I change where `filetailor.ini` is saved?
 
-Before running `filetailor init`, edit `config.ini` in the source files. If you installed with pip, this will be at `<virtualenv_name>/lib/<python_ver>/site-packages/filetailor/filetailor/data/`. Specifically, uncomment and change the `override_filetailor_ini_path` to whatever location you like.
+Before running `filetailor init`, edit `config.ini` in the source files. Uncomment and change the `override_filetailor_ini_path` to whatever location you like. If you installed with pip, `config.ini` will be at `<virtualenv_name>/lib/<python_ver>/site-packages/filetailor/filetailor/data/`.
 
 #### Why are my tabs getting deleted?
 
