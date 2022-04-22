@@ -40,7 +40,7 @@ Install `markdown-mermaid-to-images` with pip and convert the Markdown files in 
 ```
 $ pip install markdown-mermaid-to-images
 $ mkdir markdown-images
-$ markdown_mermaid_to_images --folder filetailor/docs/wiki/ --output markdown-images/
+$ markdown_mermaid_to_images --folder docs/wiki/ --output markdown-images/
 ```
 
 Then, move the images to `filetailor.wiki` and rename them to the corresponding name. Last, delete the `markdown-images` directory including the remaining Markdown files.
