@@ -41,11 +41,11 @@ file scripts:
 
 #### How do I create a group of devices?
 
-The following YAML will replace all instances of `device_group_1` in the YAML with `device1 device2 device3`.
+The following YAML will replace all instances of `device_group_1` in the YAML and file content with `device1 device2 device3`.
 
 ```yaml
 default:
-  yaml_only:
+  vars:
     device_group_1: device1 device2 device3
 
 device device1:
@@ -57,8 +57,6 @@ device device3:
 file fileA:
   include_devices: device_group_1
 ```
-
-Note that this will NOT replace any contents of files, so `#{filetailor device_group_1}` will NOT work while backing up. (However, when restoring, filetailor will change `device_group_1` to `device1 device2 device3` if you want to manually need update the files in the sync folder.)
 
 #### What are these `.ftbak` files?
 
