@@ -1,5 +1,9 @@
 # FAQ
 
+#### How is filetailor different than Chezmoi?
+
+[Chezmoi](https://www.chezmoi.io/) and filetailor both support adjusting files for device-specific variables, running scripts before/after sync, displaying the differences before syncing, and use actual files instead of symlinks. Chezmoi takes a template approach whereas filetailor uses comments within the file. Chezmoi is also much more mature.
+
 #### How is filetailor different than Dotbot?
 
 [Dotbot](https://github.com/anishathalye/dotbot) uses symbolic links to manage files whereas filetailor creates copies and allows diffs to be viewed before making changes. filetailor also allows for commenting and uncommenting files based on the machine it is being restored to.
