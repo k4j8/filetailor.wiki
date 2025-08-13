@@ -25,7 +25,7 @@ file my_bashrc:
 
 In the YAML below, the directory `scripts` will sync to `/home/external_hdd/nextcloud/scripts/` on `machine1` and to `~/nextcloud/scripts/` on `machine2`.
 
-Additionally, all instances of `$NEXTCLOUD$` in files within the `scripts` folder will be converted to `/home/external_hdd/nextcloud` when restoring to `machine1` and to `~/nextcloud` when restoring to `machine2`. When backing up the files, those same paths will be converted to `$NEXTCLOUD$`.
+Additionally, all instances of `$NEXTCLOUD$` in files within the `scripts` directory will be converted to `/home/external_hdd/nextcloud` when restoring to `machine1` and to `~/nextcloud` when restoring to `machine2`. When backing up the files, those same paths will be converted to `$NEXTCLOUD$`.
 
 Variable names can be whatever you want, no special symbols required.
 
@@ -109,4 +109,4 @@ Sync will always show the same results as restore.
 
 #### How do I completely uninstall filetailor?
 
-First, backup any files or YAML you want to keep. To completely uninstall filetailor, run `filetailor uninstall` to remove folders and then `pip uninstall filetailor` to remove the program itself. Then, if you want, search your system for `.ftbak` files and delete them.
+First, backup any files or YAML you want to keep. To completely uninstall filetailor, run `filetailor uninstall` to remove directories and then `pip uninstall filetailor` to remove the program itself. Then, if you want, search your system for `.ftbak` files and delete them.

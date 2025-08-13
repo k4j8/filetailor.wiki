@@ -9,11 +9,11 @@ $ pip install git+https://gitea.carabiner.link/kjohnston/filetailor.git#egg=file
 The deafult `filetailor.ini` location is `~/.local/share/filetailor/`. If you would prefer a different location, edit `config.ini` before running `$ filetailor init` for any of the three install types below.
 
 ### Portable Install
-For installing to a single folder or customizing the location of `filetailor.ini`.
+For installing to a single directory or customizing the location of `filetailor.ini`.
 
-Instead of installing filetailor with `pip`, you can download the source code into a single folder and run it directly.
+Instead of installing filetailor with `pip`, you can download the source code into a single directory and run it directly.
 
-Navigate to the folder you want to install filetailor, then run:
+Navigate to the directory you want to install filetailor, then run:
 ```bash
 $ curl GIT URL
 $ cd filetailor
@@ -22,7 +22,7 @@ $ cd filetailor
 ### Active Development Install:
 For development.
 
-Same as the above Portable Install, but also create an `egg-link` file in Python's `site-packages`. This allows for editing of filetailor in the current folder but filetailor can be called from any directory.
+Same as the above Portable Install, but also create an `egg-link` file in Python's `site-packages`. This allows for editing of filetailor in the current directory, but filetailor can be called from any directory.
 ```bash
 $ curl GIT URL
 $ pip install --editable filetailor

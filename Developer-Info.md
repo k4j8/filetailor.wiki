@@ -1,11 +1,11 @@
 # Developer Info
-## Folder Structure
+## Directory Structure
 
-The `core` folder is for all commands that get directly called by `__main__.py`. These scripts can modify files on the host system.
+The `core` directory is for all commands that get directly called by `__main__.py`. These scripts can modify files on the host system.
 
-The `helpers` folder is for commands that get called by others and do not modify any files on the host system directly.
+The `helpers` directory is for commands that get called by others and do not modify any files on the host system directly.
 
-The `data` folder is for non-Python files.
+The `data` directory is for non-Python files.
 
 ## Print Syntax
 

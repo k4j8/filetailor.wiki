@@ -10,15 +10,15 @@ Note: multi-line comment symbols such as `/*` and `*/` from C are not supported.
 How the code should be written on `device1` or `device2`:
 ```bash
 #{begin filetailor device1 device2}
-export $ABC="/home/folder1/abc"
-export $ABC="/home/folder1/abc"
+export $ABC="/home/dir1/abc"
+export $ABC="/home/dir1/abc"
 #{end filetailor device1 device2}
 ```
 
 How the code would look on any other device:
 ```bash
 #{begin filetailor device1 device2}
-# export $ABC="/home/folder1/abc"
-# export $ABC="/home/folder1/abc"
+# export $ABC="/home/dir1/abc"
+# export $ABC="/home/dir1/abc"
 #{end filetailor device1 device2}
 ```
