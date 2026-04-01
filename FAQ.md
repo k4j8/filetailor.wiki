@@ -62,9 +62,9 @@ file fileA:
   include_devices: device_group_1
 ```
 
-#### What are these `.ftbak` files?
+#### What are these `.filetailor_backup` files?
 
-When filetailor overwrites a local file via `filetailor restore`, a copy of the file is saved as `<filename_with_extension>.ftbak` before it is overwritten. If you do not want these files created, run filetailor with `filetailor restore --no-bak` or add the following YAML:
+When filetailor overwrites a local file via `filetailor restore`, a copy of the file is saved as `<filename_with_extension>.filetailor_backup` before it is overwritten. If you do not want these files created, run filetailor with `filetailor restore --no-bak` or add the following YAML:
 
 ```yaml
 default:
@@ -75,7 +75,7 @@ default:
 
 Before running `filetailor init`, edit `config.ini` in the source files. Uncomment and change the `override_filetailor_ini_path` to whatever location you like. If you installed with pip, `config.ini` will be at `<virtualenv_name>/lib/<python_ver>/site-packages/filetailor/filetailor/data/`.
 
-#### Why are my tabs getting deleted?
+#### Why are my tab characters getting deleted?
 
 For both single-line and multi-line controls, tab characters will get converted to spaces. If this affects you, please create an issue.
 
