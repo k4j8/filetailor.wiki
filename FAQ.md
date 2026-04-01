@@ -64,11 +64,11 @@ file fileA:
 
 #### What are these `.filetailor_backup` files?
 
-When filetailor overwrites a local file via `filetailor restore`, a copy of the file is saved as `<filename_with_extension>.filetailor_backup` before it is overwritten. If you do not want these files created, run filetailor with `filetailor restore --no-bak` or add the following YAML:
+When filetailor overwrites a local file via `filetailor restore`, a copy of the file is saved as `<filename_with_extension>.filetailor_backup` before it is overwritten. If you do not want these files created, run filetailor with `filetailor restore --no-backup` or add the following YAML:
 
 ```yaml
 default:
-  no_bak: True
+  no_backup: True
 ```
 
 #### How do I change where `filetailor.ini` is saved?
